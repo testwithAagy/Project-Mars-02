@@ -1,0 +1,85 @@
+﻿
+{
+ "ValidEducation": {
+    "CollegeName": "Auckland University of Technology",
+    "Country": "New Zealand",
+    "Title": "B.Tech",
+    "Degree": "Computer Science",
+    "GraduationYear": "2022"
+  },
+  "ValidUpdatedEducation": {
+    "OldCollegeName": "Auckland University of Technology",
+    "CollegeName": "Auckland University of Technology",
+    "Country": "New Zealand",
+    "Title": "B.Tech",
+    "Degree": "Software Engineering",
+    "GraduationYear": "2023"
+  },
+  "InvalidEducationCases": [
+    {
+      "Case": "NumericUniversity",
+      "CollegeName": "1234",
+      "Country": "New Zealand",
+      "Title": "B.Tech",
+      "Degree": "Software Engineering",
+      "GraduationYear": "2024"
+    },
+    {
+      "Case": "NumericDegree",
+      "CollegeName": "Auckland University of Technology",
+      "Country": "New Zealand",
+      "Title": "B.Tech",
+      "Degree": "1234",
+      "GraduationYear": "2024"
+    },
+    {
+      "Case": "SpecialCharUniversity",
+      "CollegeName": "#$$%@#$#",
+      "Country": "New Zealand",
+      "Title": "B.Tech",
+      "Degree": "Software Engineering",
+      "GraduationYear": "2024"
+    },
+    {
+      "Case": "SpecialCharDegree",
+      "CollegeName": "Auckland University of Technology",
+      "Country": "New Zealand",
+      "Title": "B.Tech",
+      "Degree": "#$$%@#$#",
+      "GraduationYear": "2024"
+    },
+    {
+      "Case": "MaxLengthFields",
+      "CollegeName": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "Country": "New Zealand",
+      "Title": "B.Tech",
+      "Degree": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "GraduationYear": "2024"
+    },
+    {
+      "Case": "MissingAnyField",
+      "CollegeName": "Auckland University of Technology",
+      "Country": "New Zealand",
+      "Title": "B.Tech",
+      "Degree": "",
+      "GraduationYear": "2025"
+    },
+    {
+      "Case": "XSSDegree",
+      "CollegeName": "Auckland University of Technology",
+      "Country": "New Zealand",
+      "Title": "B.Tech",
+      "Degree": "<script>alert('XSS')</script>",
+      "GraduationYear": "2025"
+    },
+    {
+      "Case": "SQLUniversity",
+      "CollegeName": "'DROP TABLE Education;--",
+      "Country": "New Zealand",
+      "Title": "B.Tech",
+      "Degree": "Software Engineering",
+      "GraduationYear": "2025"
+    }
+  ]
+}
+

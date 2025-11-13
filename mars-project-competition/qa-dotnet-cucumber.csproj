@@ -9,6 +9,20 @@
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="TestData\CertificationData.json" />
+    <None Remove="TestData\EducationData.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="TestData\CertificationData.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestData\EducationData.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
   <ItemGroup>
     <None Update="parallel.runsettings">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -30,6 +44,7 @@
     <PackageReference Include="ExtentReports" Version="5.0.4" />
     <PackageReference Include="Microsoft.Extensions.Configuration" Version="9.0.2" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="NUnit" Version="4.3.2" />
     <PackageReference Include="NUnit.Analyzers" Version="3.9.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
@@ -37,6 +52,7 @@
     <PackageReference Include="Reqnroll.NUnit" Version="2.3.0" />
     <PackageReference Include="Selenium.Support" Version="4.29.0" />
     <PackageReference Include="Selenium.WebDriver" Version="4.29.0" />
+    <PackageReference Include="Selenium.WebDriver.ChromeDriver" Version="142.0.7444.16200" />
     <PackageReference Include="WebDriverManager" Version="2.17.5" />
   </ItemGroup>
 

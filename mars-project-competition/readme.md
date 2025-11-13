@@ -1,199 +1,171 @@
-# QA-DotNet-Cucumber Framework
+Project Mars Competition 
 
-A .NET-based test automation framework using Reqnroll (Cucumber for .NET), Selenium WebDriver, and NUnit. This framework
-is designed to test web applications with a clean, maintainable structure.
+A .NET-based test automation framework for Project Mars Competition, using Reqnroll (Cucumber for .NET 8), Selenium WebDriver, and NUnit. This framework is designed to automate web application testing with clean, maintainable code structure.
 
-## Overview
+##Overview
 
-This framework provides automated functional testing for web applications with the following features:
-
-- **Reqnroll**: Implements Cucumber's Gherkin syntax for readable tests
-- **Selenium WebDriver**: Handles browser interactions
-- **NUnit**: Manages test execution and assertions
-- **ExtentReports**: Generates HTML test reports
-- **Page Object Model (POM)**: Separates test logic from page interactions
+This framework provides automated functional testing for Project Mars web application with the following features:
+•	Reqnroll: Implements Gherkin syntax for readable BDD-style tests
+•	Selenium WebDriver: Handles browser interactions, navigation, and element manipulation
+•	NUnit: Executes and manages tests, assertions, and test fixtures
+•	ExtentReports: Generates HTML test reports with scenario status and logs
+•	Page Object Model (POM): Encapsulates page elements and actions to separate test logic
+•	JSON Data Handling: Uses Newtonsoft.Json to load structured test data for positive, negative, and edge cases
 
 ## Prerequisites
 
-- **.NET SDK**: Version 8.0 or higher (install from [dotnet.microsoft.com](https://dotnet.microsoft.com))
+- **.NET SDK**: Version 8.0 or higher (install from [dotnet.microsoft.com] (https://dotnet.microsoft.com))
 - **IDE**: Visual Studio Code or Visual Studio (recommended)
 - **Chrome Browser**: Required for Selenium WebDriver (ChromeDriver version must match your browser version via
   WebDriverManager)
 
-## Project Structure
 
-```
-├── Features/           # Gherkin feature files
-├── Steps/              # C# step implementations
-├── Pages/              # Page Object Model classes
-├── Hooks/              # Setup and teardown logic
-├── Config/             # Configuration classes
-├── Tests/              # NUnit test runner
-└── settings.json       # Configuration file
-```
+##Overview of My Implementation
 
-## Getting Started
+This framework automates login, profile management, Education, and Certification features of Project Mars.
+Key points:
+•	Feature-driven testing: Multiple .feature files cover Education and Certification scenarios, including add, update, delete, duplicate, and invalid input cases.
+•	Step Definitions: Implemented in StepDefinitions/ (EducationSteps.cs, CertificationSteps.cs) to map Gherkin steps to actions using POM.
+•	Page Object Model (POM): EducationPage.cs and CertificationPage.cs encapsulate UI actions (Add, Update, Delete) and element locators.
+•	Hooks: Handle scenario setup and teardown, capture screenshots on failure and data clean up.
+•	JSON-driven test data:
+o	Positive, negative, destructive, and edge cases stored in educationdata.json and certificationdata.json.
+o	Data loaded dynamically via JsonDataReader.cs using Newtonsoft.Json.
+•	ScenarioContext Tracking: Records added items per scenario to ensure proper cleanup after each test run.
+•	Reporting: ExtentReports generates detailed HTML reports, including pass/fail status and logs for each step.
 
-### Installation
+##Key Features Implemented
 
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd qa-dotnet-cucumber
-   ```
+Education Module Automation
+•	Navigate to Education tab and verify existing records.
+•	Add, update, and delete education records with valid, invalid and destructive inputs for positive and negative scenarios.
+•	ScenarioContext ensures only test-added records are cleaned up after each scenario.
 
-2. Restore dependencies:
-   ```bash
-   dotnet restore
-   ```
+Certification Module Automation
+•	Navigate to Certification tab and verify existing records.
+•	Add, update, and delete certification records with valid, invalid and destructive inputs for positive and negative scenarios.
+•	Duplicate checks and scenario-specific cleanup implemented.
 
-### Configuration
+Login and Profile Automation
+•	Login implemented via LoginHelper.cs using static test user credentials.
+•	Waits and explicit element checks ensure stable login automation.
+•	SignOut implemented for cleanup after scenarios.
 
-1. Configure `settings.json` in the project root:
-   ```json
-   {
-     "Browser": {
-       "Type": "Chrome",
-       "Headless": false,
-       "TimeoutSeconds": 30
-     },
-     "Report": {
-       "Path": "TestReport.html",
-       "Title": "Test Automation Report"
-     },
-     "Environment": {
-       "BaseUrl": "http://the-internet.herokuapp.com" 
-     }
-   }
-   ```
-   Note: Update `BaseUrl` to match your test environment.
+Test Flow
+•	Each scenario begins with Given I am on the Education/Certification tab.
+•	Actions performed using Page Objects via step definitions.
+•	Assertions verify UI elements, validation messages, success/error messages.
+•	Screenshots captured on failure via Hooks for reporting.
+•	NUnit test runner (Tests/CucumberRunner.cs) discovers and executes all feature files with Reqnroll.
+•	Parallel execution supported.
 
-### Running Tests
+JSON Data Handling
+•	TestData/educationdata.json and TestData/certificationdata.json store structured test cases.
+•	Loaded dynamically using JsonDataReader.cs and Newtonsoft.Json.
+•	Supports positive, negative, destructive, edge cases, duplicates, and case-sensitivity tests.
+•	ScenarioContext tracks added records to delete only scenario-specific data after execution.
 
-1. Execute tests:
-   ```bash
-   dotnet test
-   ```
+Running the Tests
+1.	Restore dependencies:
+dotnet restore
+2.	Build the solution:
+dotnet build
+3.	Execute tests:
+dotnet test
+4.	Open Reports/TestReport.html to view detailed execution results.
 
-2. View results:
-    - Open `TestReport.html` in your browser to see the test report
+##Notes
+•	WebDriver: Managed via BrowserManager.cs, default Chrome browser.
+•	Hooks: Initialize driver, clean up scenario-specific data, and capture screenshots on failure.
+•	Page Objects: Encapsulate element locators and actions, ensuring maintainable test code.
+•	Scenario Independence: Tests do not rely on previous test data; all records are created, validated, and cleaned up per scenario.
 
-## Writing Tests
 
-### Feature Files (Gherkin)
+##Known Bugs / Bugs identified during testing
+The following issues were identified during testing of the Education and Certification features:
 
-Create feature files in the `Features/` directory:
+1. Certification – Duplicate (lowercase) accepted
+•	Test Case: AddDuplicateCertificationRecordWithDifferentCaseShouldShowErrorMessage("LowerCaseCertification")
+•	Actual Behavior: Duplicate certificate "aws solutions architect" is accepted.
+•	Expected Behavior: System should prevent duplicate entries regardless of case.
 
-```gherkin
-Feature: Login Functionality
-As a user, I want to log in to access restricted content.
 
-Scenario: Perform a successful login
-  Given I am on the login page
-  When I enter valid credentials
-  Then I should see the secure area
-```
+2. Certification – Duplicate (uppercase) accepted
+•	Test Case: AddDuplicateCertificationRecordWithDifferentCaseShouldShowErrorMessage("UpperCaseCertification")
+•	Actual Behavior: Duplicate certificate "AWS SOLUTIONS ARCHITECT" is accepted.
+•	Expected Behavior: System should prevent duplicate entries regardless of case.
 
-### Step Definitions
+ 
+3. Certification – Max length exceeded accepted
+•	Test Case: AddInvalidCertificationRecords("MaxLengthFields")
+•	Actual Behavior: Certificate name >100 chars accepted.
+•	Expected Behavior: Reject and show: "Certificate/Certified From cannot exceed 100 chars".
 
-Implement steps in `StepDefinitions/`:
+4. Certification – Numeric certificate name accepted
+•	Test Case: AddInvalidCertificationRecords("NumericCertificate")
+•	Actual Behavior: Numeric certificate "12345" accepted.
+•	Expected Behavior: Reject and show: "please enter a valid certificate name ".
 
-```csharp
-[Binding]
-public class LoginSteps
-{
-    private readonly LoginPage _loginPage;
-    private readonly NavigationHelper _navigationHelper;
+5. Certification – Numeric CertifiedFrom accepted
+•	Test Case: AddInvalidCertificationRecords("NumericCertifiedFrom")
+•	Actual Behavior: Input with numbers accepted.
+•	Expected Behavior: Reject and show: " please enter a valid certificate from".
 
-    public LoginSteps(LoginPage loginPage, NavigationHelper navigationHelper)
-    {
-        _loginPage = loginPage;
-        _navigationHelper = navigationHelper;
-    }
+6. Certification – Special characters in certificate name accepted
+•	Test Case: AddInvalidCertificationRecords("SpecialCharCertificate")
+•	Actual Behavior: Input !@#$%^ accepted.
+•	Expected Behavior: Reject and show: " please enter a valid certificate name ".
 
-    [Given("I am on the login page")]
-    public void GivenIAmOnTheLoginPage()
-    {
-        _navigationHelper.NavigateTo("/login");
-    }
+7. Certification – Special characters in CertifiedFrom accepted
+•	Test Case: AddInvalidCertificationRecords("SpecialCharCertifiedFrom")
+•	Actual Behavior: Input accepted.
+•	Expected Behavior: Reject and show: " please enter a valid certificate from ".
 
-    [When("I enter valid credentials")]
-    public void WhenIEnterValidCredentials()
-    {
-        _loginPage.Login("tomsmith", "SuperSecretPassword!");
-    }
+8. Education – Max length exceeded accepted
+•	Test Case: AddInvalidEducationRecords("MaxLengthFields")
+•	Actual Behavior: Input >500 characters accepted.
+•	Expected Behavior: Reject and show: "University/Degree cannot exceed 500 characters".
 
-    [Then("I should see the secure area")]
-    public void ThenIShouldSeeTheSecureArea()
-    {
-        var successMessage = _loginPage.GetSuccessMessage();
-        Assert.That(successMessage, Does.Contain("You logged into a secure area!"));
-    }
-}
-```
+9. Education – Numeric degree accepted
+•	Test Case: AddInvalidEducationRecords("NumericDegree")
+•	Actual Behavior: Degree name with numbers accepted.
+•	Expected Behavior: Reject and show: "Please enter a valid Degree name ".
 
-### Page Object Model
+10. Education – Numeric university accepted
+•	Test Case: AddInvalidEducationRecords("NumericUniversity")
+•	Actual Behavior: University name with numbers accepted.
+•	Expected Behavior: Reject and show: " Please enter a valid  University name ".
 
-Create page classes in `Pages/`:
+11. Education – Special characters in degree accepted
+•	Test Case: AddInvalidEducationRecords("SpecialCharDegree")
+•	Actual Behavior: Degree name with special characters accepted.
+•	Expected Behavior: Reject and show: " Please enter a valid Degree name ".
 
-```csharp
-public class LoginPage
-{
-    private readonly IWebDriver _driver;
-    private readonly By UsernameField = By.Id("username");
-    private readonly By PasswordField = By.Id("password");
-    private readonly By LoginButton = By.CssSelector("button[type='submit']");
-    private readonly By SuccessMessage = By.CssSelector(".flash.success");
+12. Education – Special characters in university accepted
+•	Test Case: AddInvalidEducationRecords("SpecialCharUniversity")
+•	Actual Behavior: University name with special characters accepted.
+•	Expected Behavior: Reject and show: " Please enter a valid University name ".
 
-    public LoginPage(IWebDriver driver)
-    {
-        _driver = driver;
-    }
+Destructive / Harmful Inputs
 
-    public void Login(string username, string password)
-    {
-        _driver.FindElement(UsernameField).SendKeys(username);
-        _driver.FindElement(PasswordField).SendKeys(password);
-        _driver.FindElement(LoginButton).Click();
-    }
+13. Certification – SQL-like input accepted
+•	Test Case: AddDestructiveCertificationRecords("SQLCertifiedFrom")
+•	Actual Behavior: SQL-like input (DROP TABLE Certification;--) is accepted. Message shown: "AWS Solutions Architect has been added to your certification".
+•	Expected Behavior: System should reject SQL-like input and show: "Please enter a valid university name".
 
-    public string GetSuccessMessage()
-    {
-        return _driver.FindElement(SuccessMessage).Text;
-    }
-}
-```
+14. Certification – XSS input accepted
+•	Test Case: AddDestructiveCertificationRecords("XSSCertificate")
+•	Actual Behavior: Script input (<script>alert('XSS')</script>) is accepted. Message shown: "has been added to your certification".
+•	Expected Behavior: System should reject XSS input and show: "Please enter a valid Degree name".
 
-## Configuration Options
+15. Education – SQL-like input accepted
+•	Test Case: AddDestructiveEducationRecords("SQLUniversity")
+•	Actual Behavior: Input DROP TABLE Education;-- causes invalid XPath error and is not validated.
+•	Expected Behavior: Reject and show: "Please enter a valid university name".
 
-- **Browser Settings**:
-    - `Type`: Currently supports "Chrome"
-    - `Headless`: Set to `true` for headless execution
-    - `TimeoutSeconds`: Default wait timeout
+16. Education – XSS input accepted
+•	Test Case: AddDestructiveEducationRecords("XSSDegree")
+•	Actual Behavior: XSS input accepted; message shown: "Education has been added".
+•	Expected Behavior: Reject and show: "Please enter a valid Degree name".
 
-- **Report Settings**:
-    - `Path`: Output report filename
-    - `Title`: Report title
 
-- **Environment Settings**:
-    - `BaseUrl`: Target application URL
-
-## Best Practices
-
-1. **Adding New Tests**:
-    - Write a new `.feature` file
-    - Implement steps in a new or existing step definition class
-    - Follow the Page Object Model pattern
-
-2. **Debugging**:
-    - Use IDE breakpoints in step definitions or page objects
-    - Check the HTML report for test execution details
-
-3. **Extending the Framework**:
-    - Add new page classes for different parts of the application
-    - Keep page objects focused and maintainable
-    - Follow the Single Responsibility Principle
-
-## Support
-
-For additional help or questions, please reach out to the team or create an issue in the repository.
