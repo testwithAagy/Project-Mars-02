@@ -1,0 +1,73 @@
+﻿{
+ "ValidCertification": {
+    "CertificateOrAward": "AWS Solutions Architect",
+    "CertifiedFrom": "Amazon",
+    "Year": "2023"
+  },
+  "ValidUpdatedCertification": {
+    "OldCertificateOrAward": "AWS Solutions Architect",
+    "CertificateOrAward": "AWS DevOps Engineer",
+    "CertifiedFrom": "Amazon",
+    "Year": "2024"
+  },
+  "UpperCaseCertification": {
+    "CertificateOrAward": "AWS SOLUTIONS ARCHITECT",
+    "CertifiedFrom": "AMAZON",
+    "Year": "2023"
+  },
+  "LowerCaseCertification": {
+    "CertificateOrAward": "aws solutions architect",
+    "CertifiedFrom": "amazon",
+    "Year": "2023"
+  },
+  "InvalidCertificationCases": [
+    {
+      "Case": "NumericCertificate",
+      "CertificateOrAward": "12345",
+      "CertifiedFrom": "Amazon",
+      "Year": "2024"
+    },
+    {
+      "Case": "NumericCertifiedFrom",
+      "CertificateOrAward": "AWS Solutions Architect",
+      "CertifiedFrom": "12345",
+      "Year": "2024"
+    },
+    {
+      "Case": "SpecialCharCertificate",
+      "CertificateOrAward": "!@#$%^",
+      "CertifiedFrom": "Amazon",
+      "Year": "2024"
+    },
+    {
+      "Case": "SpecialCharCertifiedFrom",
+      "CertificateOrAward": "AWS Solutions Architect",
+      "CertifiedFrom": "!@#$%^",
+      "Year": "2024"
+    },
+    {
+      "Case": "MaxLengthFields",
+      "CertificateOrAward": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "CertifiedFrom": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "Year": "2024"
+    },
+    {
+      "Case": "MissingAnyField",
+      "CertificateOrAward": "",
+      "CertifiedFrom": "Amazon",
+      "Year": "2025"
+    },
+    {
+      "Case": "XSSCertificate",
+      "CertificateOrAward": "<script>alert('XSS')</script>",
+      "CertifiedFrom": "Amazon",
+      "Year": "2025"
+    },
+    {
+      "Case": "SQLCertifiedFrom",
+      "CertificateOrAward": "AWS Solutions Architect",
+      "CertifiedFrom": "'DROP TABLE Certification;--",
+      "Year": "2025"
+    }
+  ]
+}
